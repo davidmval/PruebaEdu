@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba de carga · buzón de la sala</title>
+<style>
+:root{--fondo:#0B0D0F;--panel:#14181C;--txt:#FFF;--sec:#C4C9CE;--ac:#46C6C0;--est:#4A6A7A;--roja:#E0403A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fondo);color:var(--txt);font-family:system-ui,sans-serif;line-height:1.5;padding:28px 20px}
+.w{max-width:620px;margin:0 auto}
+h1{font-size:24px;margin-bottom:8px}
+p{color:var(--sec);margin-bottom:14px}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{background:var(--ac);color:#04181A;border:0;border-radius:9px;padding:14px 18px;font:inherit;font-weight:600;cursor:pointer}
+button.sec{background:transparent;color:var(--sec);border:1px solid var(--est)}
+button[disabled]{opacity:.4;cursor:default}
+table{width:100%;border-collapse:collapse;margin:18px 0}
+td{padding:10px 0;border-bottom:1px solid rgba(74,106,122,.4);color:var(--sec)}
+td:last-child{text-align:right;font-size:22px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums}
+#veredicto{font-size:18px;font-weight:600;min-height:54px;margin-top:8px}
+.ok{color:var(--ac)} .mal{color:var(--roja)}
+small{color:#8A8A8A}
+</style>
+</head><body><div class="w">
+
+<h1>Prueba de carga del buzón</h1>
+<p>Dispara 300 envíos como los que harán los asistentes al pulsar «Ver mi resultado»,
+cada uno con doce letras al azar, y cuenta cuántas filas llegan de verdad a la hoja.</p>
+<p><small>Todos salen de este ordenador, así que es una prueba más dura que la real: en la sala
+serán 300 móviles distintos. Si la de 15 segundos pierde filas, repite con la de 60 antes de preocuparte.</small></p>
+
+<div class="botones">
+  <button id="b15">300 envíos en 15 segundos</button>
+  <button id="b60" class="sec">300 envíos en 60 segundos</button>
+</div>
+
+<table>
+  <tr><td>Filas en la hoja antes de empezar</td><td id="antes">—</td></tr>
+  <tr><td>Envíos lanzados</td><td id="lanzados">0</td></tr>
+  <tr><td>Envíos que salieron sin error de red</td><td id="salidos">0</td></tr>
+  <tr><td>Envíos con error de red</td><td id="errores">0</td></tr>
+  <tr><td>Filas nuevas que han llegado a la hoja</td><td id="llegadas">—</td></tr>
+</table>
+
+<div id="veredicto"></div>
+<p><small id="nota"></small></p>
+
+</div>
+<script>
+const BUZON = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSc_DXQrJxVJb7O7Hjhej4DoWdkq7BUBNiRVFep3xrDfXSiQPg/formResponse',
+  casilla: 'entry.815488997'
+};
+const HOJA = '14sdKHC0224S3Z289ZjHZydP_5cijJHe_fjT2W3iv1Pw';
+const TOTAL = 300;
+const $ = id => document.getElementById(id);
+
+async function filasEnHoja(){
+  // mismas reglas que la página de proyección: solo cuentan doce letras de la A a la D
+  const r = await fetch(`https://docs.google.com/spreadsheets/d/${HOJA}/gviz/tq?tqx=out:json&headers=1&_=${Date.now()}`, {cache:'no-store'});
+  const t = await r.text();
+  const j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+  return ((j.table && j.table.rows) || []).filter(f => {
+    const c = (f.c || [])[1];
+    return /^[ABCD]{12}$/.test(String(c && c.v || '').trim().toUpperCase());
+  }).length;
+}
+
+function letrasAlAzar(){
+  let s = ''; for(let i = 0; i < 12; i++) s += 'ABCD'[Math.floor(Math.random() * 4)];
+  return s;
+}
+
+async function lanza(segundos){
+  $('b15').disabled = $('b60').disabled = true;
+  $('veredicto').textContent = ''; $('veredicto').className = '';
+  $('nota').textContent = '';
+  let lanzados = 0, salidos = 0, errores = 0, antes = null;
+  ['lanzados','salidos','errores'].forEach(k => $(k).textContent = '0');
+  $('llegadas').textContent = '—';
+
+  try{ antes = await filasEnHoja(); $('antes').textContent = antes; }
+  catch(e){ $('antes').textContent = 'no legible'; }
+
+  const cada = segundos * 1000 / TOTAL;
+  await new Promise(fin => {
+    const reloj = setInterval(() => {
+      if(lanzados >= TOTAL){ clearInterval(reloj); return; }
+      lanzados++; $('lanzados').textContent = lanzados;
+      const cuerpo = new URLSearchParams(); cuerpo.set(BUZON.casilla, letrasAlAzar());
+      fetch(BUZON.url, {method:'POST', mode:'no-cors', body:cuerpo})
+        .then(() => { salidos++; $('salidos').textContent = salidos; })
+        .catch(() => { errores++; $('errores').textContent = errores; })
+        .finally(() => { if(salidos + errores >= TOTAL) fin(); });
+    }, cada);
+  });
+
+  if(antes === null){
+    $('veredicto').textContent = 'No puedo leer la hoja desde aquí. Ábrela y mira cuántas filas nuevas hay: deberían ser 300.';
+    $('nota').textContent = 'Para que esta página cuente sola, ábrela desde davidmval.github.io y no desde un archivo del ordenador.';
+    $('b15').disabled = $('b60').disabled = false;
+    return;
+  }
+
+  // la hoja tarda unos segundos en reflejar las últimas filas: se espera hasta 40 s
+  let nuevas = 0;
+  for(let i = 0; i < 20; i++){
+    try{ nuevas = (await filasEnHoja()) - antes; $('llegadas').textContent = nuevas; }catch(e){}
+    if(nuevas >= TOTAL) break;
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  const v = $('veredicto');
+  if(nuevas >= TOTAL){ v.textContent = `Han llegado las ${TOTAL}. El buzón aguanta.`; v.className = 'ok'; }
+  else if(nuevas >= TOTAL * 0.97){ v.textContent = `Han llegado ${nuevas} de ${TOTAL}. Suficiente: el mapa de la sala no cambia por diez filas.`; v.className = 'ok'; }
+  else { v.textContent = `Han llegado ${nuevas} de ${TOTAL}. Repite con la de 60 segundos y pásale el resultado a Claude.`; v.className = 'mal'; }
+  $('nota').textContent = 'Cuando termines las pruebas, vacía la hoja: borra de la fila 2 hacia abajo y deja la fila 1 de cabeceras.';
+  $('b15').disabled = $('b60').disabled = false;
+}
+
+$('b15').addEventListener('click', () => lanza(15));
+$('b60').addEventListener('click', () => lanza(60));
+</script>
+</body></html>
