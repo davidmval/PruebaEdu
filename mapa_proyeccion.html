@@ -114,14 +114,18 @@
    CONFIGURACIÓN DE LA HOJA DE CÁLCULO
    Rellena ID y GID con los de tu hoja vinculada al formulario.
    Si los dejas vacíos, la página funciona solo con entrada manual.
-   Columnas esperadas (las del formulario): 0 marca temporal · 1 pregunta · 2 A · 3 B · 4 C
+   Desde el 14 de noviembre de 2026 la hoja es el BUZÓN DE LA SALA: una fila por
+   asistente, con sus doce letras seguidas (p. ej. ABCDABCDABCD). Aquí se cuentan.
+   Columnas: 0 marca temporal · 1 letras
 ================================================================== */
 const HOJA = {
-  id:  '1KZhRFbCFuE4eImdrc8bR9AsngYF1endTVuxrkAk2Ho4',
+  id:  '14sdKHC0224S3Z289ZjHZydP_5cijJHe_fjT2W3iv1Pw',
   gid: '',            // vacío = primera pestaña. Si hay varias, poner el gid de la de respuestas
-  col: { marca:0, pregunta:1, a:2, b:3, c:4 },
+  col: { marca:0, letras:1 },
   cada: 3000          // milisegundos entre consultas
 };
+let respuestas = 0;   // filas válidas leídas del buzón
+const plural = n => n + (n === 1 ? ' respuesta' : ' respuestas');
 
 /* ------------------------------------------------------------------
    TABLA DE VECTORES — VERSIÓN FINAL
@@ -147,7 +151,7 @@ const VECTORES = [
 
 const LETRAS = ['A','B','C','D'];
 const COLOR_NIVEL = {roja:'var(--rojo)', ambar:'var(--ambar)', marron:'var(--marron)'};
-const CLAVE = 'beta0_recuentos_final';
+const CLAVE = 'beta0_sala';   // clave nueva: lo guardado con el recuento a mano no puede reaparecer
 const PARAMS = new URLSearchParams(location.search);
 const FINAL  = PARAMS.get('final') === '1';
 const BLOQUE = parseInt(PARAMS.get('bloque'), 10) || null;
@@ -323,7 +327,7 @@ function pintaLineas(){
     if(el) el.textContent = b[i] === null ? '—' : b[i] + ' %';
   }
   const pie = document.getElementById('pie3');
-  if(pie) pie.textContent = 'Se actualiza solo · ' + new Date().toLocaleTimeString('es-ES');
+  if(pie) pie.textContent = (respuestas ? plural(respuestas) + ' · ' : '') + 'Se actualiza solo · ' + new Date().toLocaleTimeString('es-ES');
 }
 
 /* ------------------------------ dibujo ------------------------------ */
@@ -412,6 +416,15 @@ function pinta(){
     ctx.restore();
   }
 
+  if(FINAL && respuestas){                      // cuánta gente hay detrás del rectángulo
+    ctx.save();
+    ctx.font = '500 20px Archivo, sans-serif';
+    ctx.fillStyle = '#8A8A8A';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText(plural(respuestas), S - 10, S - MARGEN/2);
+    ctx.restore();
+  }
+
   if(FINAL){
     ctx.save();
     ctx.font = '600 26px Archivo, sans-serif';
@@ -431,7 +444,7 @@ function pinta(){
 /* --------------------- lectura de la hoja de cálculo --------------------- */
 function urlGviz(){
   const g = HOJA.gid ? `&gid=${HOJA.gid}` : '';
-  return `https://docs.google.com/spreadsheets/d/${HOJA.id}/gviz/tq?tqx=out:json${g}&_=${Date.now()}`;
+  return `https://docs.google.com/spreadsheets/d/${HOJA.id}/gviz/tq?tqx=out:json&headers=1${g}&_=${Date.now()}`;
 }
 
 async function consultaHoja(){
@@ -441,26 +454,17 @@ async function consultaHoja(){
     const t = await r.text();
     const j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
     const filas = (j.table && j.table.rows) || [];
-    const nuevo = {};
-    for(const f of filas){                       // se recorre en orden: gana la última fila
-      const c = f.c || [];
-      if(LIMITE !== null){
-        const m = marcaEnMilis(c[HOJA.col.marca]);
-        if(m !== null && m < LIMITE) continue;      // fila de un ensayo anterior
-      }
-      const q = valor(c[HOJA.col.pregunta]);
-      const a = valor(c[HOJA.col.a]), b = valor(c[HOJA.col.b]), cc = valor(c[HOJA.col.c]);
-      const p = parseInt(String(q).replace(/[^0-9]/g, ''), 10);   // admite 'P1', '1', 'Pregunta 1'
-      if(!p || p < 1 || p > 12) continue;
-      const na = parseFloat(a), nb = parseFloat(b), nc = parseFloat(cc);
-      if([na,nb,nc].some(v => isNaN(v))) continue;
-      nuevo[p] = [na, nb, nc, 100 - na - nb - nc];
-    }
+    const leido = cuentaFilas(filas);
+    const nuevo = leido.cuenta;
+    const antes = respuestas;
+    respuestas = leido.n;
     const cambio = JSON.stringify(nuevo) !== JSON.stringify(deHoja);
     deHoja = nuevo;
     ultimaBuena = Date.now();
     localStorage.setItem(CLAVE + '_hoja', JSON.stringify(nuevo));   // copia por si cae la red
-    if(cambio){ pintaLineas(); if(!primeraCarga()) dibuja(totales(null)); }
+    pintaLineas();
+    if(cambio){ if(!primeraCarga()) dibuja(totales(null)); }
+    else if(antes !== respuestas){ pinta(); }      // mismo reparto, pero cambia el contador
     marcaFuente(true);
   }catch(e){
     marcaFuente(false);
@@ -468,6 +472,29 @@ async function consultaHoja(){
 }
 
 function valor(celda){ return celda ? (celda.v !== undefined ? celda.v : celda.f) : null; }
+
+/* Cada fila son las doce letras de una persona. Se cuenta cuánta gente eligió
+   A, B, C y D en cada pregunta: {1:[nA,nB,nC,nD], …, 12:[…]}. El resto de la página
+   ya trabaja con proporciones, así que le da igual recibir recuentos que porcentajes.
+   Lo que no sean exactamente doce letras de la A a la D se ignora. */
+function cuentaFilas(filas){
+  const cuenta = {}; let n = 0;
+  for(const f of filas){
+    const c = f.c || [];
+    if(LIMITE !== null){
+      const m = marcaEnMilis(c[HOJA.col.marca]);
+      if(m !== null && m < LIMITE) continue;      // fila de un ensayo anterior
+    }
+    const s = String(valor(c[HOJA.col.letras]) || '').trim().toUpperCase();
+    if(!/^[ABCD]{12}$/.test(s)) continue;
+    n++;
+    for(let q = 0; q < 12; q++){
+      if(!cuenta[q+1]) cuenta[q+1] = [0,0,0,0];
+      cuenta[q+1]['ABCD'.indexOf(s[q])]++;
+    }
+  }
+  return {cuenta, n};
+}
 
 /* ?desde=hoy  o  ?desde=2026-11-20  → ignora las filas anteriores */
 function limiteDesde(){
@@ -496,7 +523,7 @@ function marcaFuente(ok){
   if(!el) return;
   if(!HOJA.id){ el.textContent = ''; return; }
   const seg = ultimaBuena ? Math.round((Date.now() - ultimaBuena)/1000) : null;
-  el.textContent = ok ? 'Hoja conectada' : (seg === null ? 'Sin conexión con la hoja' : `Sin respuesta desde hace ${seg} s`);
+  el.textContent = ok ? `Hoja conectada · ${plural(respuestas)}` : (seg === null ? 'Sin conexión con la hoja' : `Sin respuesta desde hace ${seg} s`);
   el.style.color = ok ? 'var(--acento)' : 'var(--rojo)';
 }
 
