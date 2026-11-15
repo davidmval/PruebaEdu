@@ -300,7 +300,12 @@ function acumula(pesos, p, sumar){
 }
 
 function lineasPorBloque(){
-  // porcentaje medio de elecciones que cruzan una línea, por bloque de cuatro preguntas
+  // Porcentaje medio de la sala que eligió la opción que cruza una línea, por bloque.
+  // Solo cuentan las preguntas que TIENEN línea (marcada roja o ámbar). Las de marcada
+  // marrón no tienen nada que cruzar: si entrasen en la media aportarían un cero fijo,
+  // y como el bloque 1 no tiene ninguna marrón y los bloques 2 y 3 tienen dos cada uno,
+  // la cifra de esos bloques saldría a la mitad por construcción, no por lo que hiciera
+  // la sala. Corregido el 15 de noviembre de 2026.
   const suma = [0,0,0], cuenta = [0,0,0];
   const fusion = Object.assign({}, datos.preguntas, deHoja);
   for(const p in fusion){
@@ -308,6 +313,7 @@ function lineasPorBloque(){
     const pesos = fusion[p];
     const total = pesos.reduce((a,b)=> a + (b||0), 0);
     if(total <= 0) continue;
+    if(!VECTORES[+p-1].some(v => v.nivel === 'roja' || v.nivel === 'ambar')) continue;
     let marcado = 0;
     VECTORES[+p-1].forEach((v,k)=>{
       if(v.nivel === 'roja' || v.nivel === 'ambar') marcado += (pesos[k]||0);
