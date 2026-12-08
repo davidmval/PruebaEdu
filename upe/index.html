@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kit de privacidad de la UPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root { --carpeta:#27456B; --oscura:#1B3252; --papel:#F6F4EE; --tinta:#16181D; --gris:#5E6470; --linea:#CFC9BA; --sello:#6A2C91; --fosfo:#FFE94A; --verde:#2E7D4F; --ambar:#B77900; --rojo:#C8102E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--carpeta); color: var(--tinta); font: 18px/1.5 "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 26px 16px 60px; }
+  header { color: #fff; padding: 10px 4px 22px; }
+  header h1 { font-size: clamp(38px, 7vw, 60px); line-height: 1; margin: 0 0 12px; font-weight: 900; font-stretch: 112%; }
+  header p { margin: 0; max-width: 60ch; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  nav a { color: var(--tinta); background: var(--fosfo); padding: 4px 10px; font-weight: 700; text-decoration: none; font-size: 16px; }
+  section { background: var(--papel); padding: 24px 22px 26px; margin: 0 0 18px; }
+  .pestana { display: inline-block; background: var(--papel); padding: 5px 14px 3px; font-size: 14px; font-weight: 700; color: var(--gris); margin-left: 12px; }
+  h2 { font-size: 30px; line-height: 1.12; margin: 0 0 10px; font-weight: 800; }
+  h3 { font-size: 20px; margin: 18px 0 6px; }
+  p { margin: 0 0 12px; max-width: 68ch; }
+  .fosfo { background: var(--fosfo); padding: 1px 6px; font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .doc { border: 1.5px solid var(--tinta); background: #fff; padding: 12px 14px 4px; margin: 0 0 14px; font-size: 16px; }
+  .doc .ficticio { float: right; border: 2px solid var(--sello); color: var(--sello); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; transform: rotate(3deg); margin: -2px -2px 6px 8px; }
+  .doc dl { margin: 0; } .doc dt { font-size: 13px; color: var(--gris); font-weight: 700; } .doc dd { margin: 0 0 8px; }
+  textarea { width: 100%; min-height: 150px; font: inherit; padding: 10px; border: 1.5px solid var(--tinta); border-radius: 0; background: #fff; resize: vertical; }
+  button, .boton { font: inherit; font-weight: 800; background: var(--tinta); color: #fff; border: 0; border-radius: 0; padding: 12px 18px; cursor: pointer; display: inline-block; text-decoration: none; margin: 8px 8px 0 0; }
+  button.claro { background: #fff; color: var(--tinta); border: 1.5px solid var(--tinta); }
+  :focus-visible { outline: 3px solid var(--sello); outline-offset: 2px; }
+  .nota { font-size: 15px; color: var(--gris); }
+  #resultado { margin-top: 14px; }
+  .veredicto { font-weight: 800; padding: 8px 12px; color: #fff; display: inline-block; }
+  .veredicto.verde { background: var(--verde); } .veredicto.ambar { background: var(--ambar); } .veredicto.rojo { background: var(--rojo); }
+  ul.hallazgos { list-style: none; padding: 0; margin: 10px 0 0; }
+  ul.hallazgos li { border-bottom: 1px dotted var(--linea); padding: 5px 0; display: flex; justify-content: space-between; gap: 12px; }
+  ul.hallazgos .tipo { font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .tipo.rojo { color: var(--rojo); } .tipo.ambar { color: var(--ambar); }
+  details { border: 1.5px solid var(--tinta); background: #fff; margin: 12px 0 0; }
+  summary { cursor: pointer; font-weight: 800; padding: 10px 14px; }
+  details > div { padding: 0 14px 12px; }
+  ol, ul { padding-left: 22px; margin: 0 0 12px; } li { margin-bottom: 4px; }
+  pre { white-space: pre-wrap; background: #fff; border: 1.5px solid var(--tinta); padding: 12px 14px; font: 15px/1.45 ui-monospace, Menlo, Consolas, monospace; margin: 0 0 4px; max-height: 320px; overflow: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; } th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--linea); vertical-align: top; } th { font-size: 14px; color: var(--gris); }
+  .cuatro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 24px; font-weight: 800; }
+  .cuatro div::before { content: ''; display: inline-block; width: 18px; height: 18px; border: 3px solid var(--tinta); margin-right: 10px; vertical-align: -1px; }
+  footer { color: #fff; font-size: 14px; opacity: .85; padding: 0 4px; }
+  @media (max-width: 600px) { .cuatro { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Kit de privacidad de la UPE</h1>
+  <p>El premio del concurso «Expediente exprés» era para todo el grupo. Aquí está el material de la práctica y lo que os lleváis.</p>
+  <nav>
+    <a href="#t1">1 · Perfil</a><a href="#t2">2 · Inscripción</a><a href="#t3">3 · Skill</a><a href="#t4">4 · Vuestra plantilla</a><a href="#llevar">Para llevar</a>
+  </nav>
+</header>
+
+<span class="pestana">Tarea 1 · 10 min</span>
+<section id="t1">
+  <h2>El perfil de necesidades</h2>
+  <p>Esta es la ficha del concurso. Escribid, a partir de ella, lo que una IA necesitaría saber para ayudaros con el informe: <span class="fosfo">qué le ayuda a esta alumna, no qué tiene ni quién es.</span></p>
+  <div class="doc">
+    <span class="ficticio">Caso ficticio</span>
+    <dl>
+      <dt>Centro</dt><dd>IES Peña Ventosa</dd>
+      <dt>Programa</dt><dd>Aula Cierzo (refuerzo educativo, dos tardes por semana)</dd>
+      <dt>Alumna</dt><dd>Leire Monzón Abad, 2.º ESO B, 13 años</dd>
+      <dt>DNI</dt><dd>00000000T</dd>
+      <dt>Domicilio</dt><dd>C/ del Molino 4, 2.º B</dd>
+      <dt>Teléfono de la madre</dt><dd>600 000 000</dd>
+      <dt>Observaciones del centro</dt><dd>Diagnóstico de TDAH, en tratamiento farmacológico. Familia en seguimiento por Servicios Sociales; el padre está en paro. Expediente de absentismo abierto el curso pasado.</dd>
+      <dt>Motivo de la solicitud</dt><dd>Dificultades en Matemáticas y Lengua; necesita apoyo en organización y técnicas de estudio.</dd>
+    </dl>
+  </div>
+  <label for="perfil"><strong>Vuestro perfil de necesidades</strong></label>
+  <textarea id="perfil" placeholder="Alumna de… Necesita… Le ayuda…"></textarea>
+  <button id="comprobar">Comprobar el perfil</button>
+  <p class="nota">La comprobación se hace en este navegador. Lo que escribís no se envía ni se guarda en ningún sitio.</p>
+  <div id="resultado" aria-live="polite"></div>
+  <details>
+    <summary>Ver un ejemplo de perfil</summary>
+    <div>
+      <p>«Alumna de 2.º de ESO con dificultades en Matemáticas y Lengua. Necesita apoyo para organizar las tareas y aprender técnicas de estudio. Le ayudan las instrucciones cortas y por pasos, los bloques de trabajo breves con pausas, una agenda visible y que se le reconozca lo que hace bien.»</p>
+      <p class="nota">No lleva nombre, DNI, domicilio, teléfono ni centro. Tampoco el diagnóstico, la medicación ni la situación de la familia: nada de eso hace falta para redactar el informe.</p>
+    </div>
+  </details>
+</section>
+
+<span class="pestana">Tarea 2 · 10 min</span>
+<section id="t2">
+  <h2>Arreglad la inscripción del concurso</h2>
+  <p>El formulario con el que os inscribisteis hacía siete cosas mal. Reescribidlo para que cumpla: qué pedís, qué casillas ponéis y qué le contáis a quien se inscribe.</p>
+  <table>
+    <tr><th></th><th>Lo que hacía</th><th>Pista</th></tr>
+    <tr><td>1</td><td>No decía quién recogía los datos ni para qué</td><td>Información básica a la vista</td></tr>
+    <tr><td>2</td><td>Pedía DNI, teléfono y fecha de nacimiento</td><td>¿Qué hace falta para jugar?</td></tr>
+    <tr><td>3</td><td>Casilla de cesión ya marcada</td><td>Quien quiera, que la marque</td></tr>
+    <tr><td>4</td><td>Un solo «acepto» para todo</td><td>Uno por finalidad</td></tr>
+    <tr><td>5</td><td>Preguntaba por la salud</td><td>¿Para qué?</td></tr>
+    <tr><td>6</td><td>Pedía el correo de otra persona</td><td>Esa persona no sabe nada</td></tr>
+    <tr><td>7</td><td>Lo guardaba todo indefinidamente</td><td>Plazo y borrado</td></tr>
+  </table>
+  <details>
+    <summary>Ver una versión que cumple</summary>
+    <div>
+      <p><strong>Único campo:</strong> un alias. Nada más hace falta para jugar.</p>
+      <p><strong>Antes del botón, a la vista:</strong> «Este concurso lo organiza [responsable] como parte del taller del [fecha]. Solo se guarda tu alias y tus respuestas sobre un caso ficticio, para comentarlas hoy en grupo. Los datos se borran al terminar la sesión. Más información y derechos: [enlace o contacto].»</p>
+      <p><strong>Casillas:</strong> ninguna. No hay cesión ni publicidad, así que no hay nada que consentir.</p>
+      <p class="nota">Los corchetes son huecos que rellena quien organiza. La base jurídica y los plazos de un formulario real los confirma el delegado de protección de datos.</p>
+    </div>
+  </details>
+</section>
+
+<span class="pestana">Tarea 3 · 10 min</span>
+<section id="t3">
+  <h2>La skill auditora</h2>
+  <p>Una skill es una receta que la IA sigue siempre igual. Esta revisa formularios, plantillas y listados en busca de fallos de privacidad y de calidad del dato.</p>
+  <a class="boton" href="auditor-privacidad-datos.skill" download>Descargar la skill</a>
+  <h3>Cómo instalarla en Claude</h3>
+  <ol>
+    <li>En los ajustes de Claude, activad la ejecución de código.</li>
+    <li>En el apartado de skills, subid el archivo que acabáis de descargar.</li>
+    <li>Abrid un chat nuevo y escribid: «Audita esta plantilla».</li>
+  </ol>
+  <p class="nota">Los nombres de los menús cambian a menudo: si no coinciden, buscad el apartado equivalente.</p>
+  <details>
+    <summary>¿Sin cuenta de Claude? El mismo auditor, como texto para pegar en cualquier IA</summary>
+    <div>
+      <pre id="prompt">Actúa como auditor de privacidad y calidad del dato para personal de la Administración educativa en España. Te voy a dar SOLO la estructura de un formulario o de una hoja: nombres de campos, cabeceras y textos legales, sin ninguna fila con datos reales. Si ves datos personales reales, no los repitas: avísame y sigue solo con la estructura.
+
+Si no te digo para qué se recogen los datos, pregúntamelo antes de seguir.
+
+Revisa, en este orden: 1) finalidad; 2) cada campo: necesario, prescindible o injustificado, marcando las categorías especiales (salud, religión, origen…); 3) información a las personas: responsable, finalidad, base jurídica, conservación, destinatarios y derechos; 4) consentimiento: sin casillas premarcadas y uno por finalidad; 5) canal por el que circula y quién lo recibe; 6) cuándo y cómo se borra; 7) calidad del dato: texto libre donde cabría una lista cerrada, formatos sin definir, duplicados previsibles y campos de «observaciones».
+
+Devuélveme: un semáforo general con una frase; una tabla con hallazgo, por qué es un problema, cómo se arregla y referencia (RGPD, LOPDGDD o guía de la AEPD para el ámbito educativo de 2026); la plantilla corregida; y una cláusula informativa breve con los huecos entre corchetes.
+
+Distingue lo que exige la norma de lo que es buena práctica, no des por hecha ninguna norma interna y recuerda al final que esto no sustituye al delegado de protección de datos. Responde en español de España.</pre>
+      <button class="claro" id="copiar">Copiar el texto</button>
+    </div>
+  </details>
+</section>
+
+<span class="pestana">Tarea 4 · 15 min</span>
+<section id="t4">
+  <h2>Auditad una plantilla vuestra</h2>
+  <p>Elegid un formulario o una hoja que uséis de verdad y pasadle a la skill <span class="fosfo">solo la estructura: cabeceras y nombres de los campos. Ni una fila real.</span></p>
+  <ol>
+    <li>Copiad la primera fila de la hoja (las cabeceras) o la lista de campos del formulario.</li>
+    <li>Decidle para qué se recogen esos datos.</li>
+    <li>Leed el semáforo y la tabla de hallazgos.</li>
+    <li>Quedaos con un fallo y un arreglo para contarlo al grupo.</li>
+  </ol>
+  <p class="nota">Si al copiar se cuela una fila con datos de alguien, borradla antes de pegar. Auditar la plantilla no necesita a ninguna persona real.</p>
+</section>
+
+<section id="llevar">
+  <h2>Para llevar</h2>
+  <div class="cuatro"><div>¿Para qué lo necesito?</div><div>¿Sobra algo?</div><div>¿Es el canal oficial?</div><div>¿Cuándo lo borro?</div></div>
+  <h3>La guía</h3>
+  <p><a href="https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf">Guía sobre protección de datos personales en el ámbito educativo</a>, de la AEPD (noviembre de 2026).</p>
+</section>
+
+<footer>Material de formación del taller «Privacidad y datos» (UPE Teruel, 11 de diciembre de 2026). No sustituye al asesoramiento del delegado de protección de datos. Esta página no recoge ningún dato.</footer>
+</main>
+
+<script>
+/* Comprobación local del perfil: nada sale del navegador. */
+const DIRECTOS = [['Nombre de la alumna', /leire|monzon/], ['DNI', /0{8}\s?t|\b\d{8}\s?[a-z]\b/], ['Teléfono', /600\s?000\s?000|\b[6-9]\d{8}\b/], ['Domicilio', /molino/]];
+const SENSIBLES = [['Diagnóstico', /tdah|deficit de atencion|hiperactiv/], ['Medicación', /farmacol|medicaci/], ['Servicios Sociales', /servicios sociales/], ['Situación laboral del padre', /en paro|desemple/], ['Absentismo', /absentis/]];
+const CUASI = [['Nombre del centro', /pena ventosa/], ['Grupo concreto', /2\W{0,3}[oº]?\W{0,2}(de\s+)?eso\W{0,2}b\b/], ['Edad exacta', /13 anos/]];
+const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+document.getElementById('comprobar').onclick = () => {
+  const t = norm(document.getElementById('perfil').value);
+  const caja = document.getElementById('resultado');
+  caja.textContent = '';
+  if (t.trim().length < 20) { caja.textContent = 'Escribid primero el perfil: al menos una o dos frases.'; return; }
+  const d = DIRECTOS.filter(x => x[1].test(t)), s = SENSIBLES.filter(x => x[1].test(t)), q = CUASI.filter(x => x[1].test(t));
+  const clase = d.length ? 'rojo' : (s.length || q.length >= 2) ? 'ambar' : 'verde';
+  const texto = { rojo: 'Este perfil identifica a la alumna', ambar: 'No lleva el nombre, pero dice de más', verde: 'No he encontrado datos de la ficha que identifiquen o sobren' }[clase];
+  const v = document.createElement('div'); v.className = 'veredicto ' + clase; v.textContent = texto; caja.appendChild(v);
+  const ul = document.createElement('ul'); ul.className = 'hallazgos';
+  const fila = (nombre, tipo, cl) => { const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = nombre; const b = document.createElement('span'); b.className = 'tipo ' + cl; b.textContent = tipo; li.append(a, b); ul.appendChild(li); };
+  d.forEach(x => fila(x[0], 'Identifica directamente', 'rojo'));
+  s.forEach(x => fila(x[0], 'Dato sensible que no hace falta', 'ambar'));
+  q.forEach(x => fila(x[0], 'Sumado a otros, identifica', 'ambar'));
+  if (ul.children.length) caja.appendChild(ul);
+  const p = document.createElement('p'); p.className = 'nota'; p.style.marginTop = '10px';
+  p.textContent = clase === 'verde' ? 'Esta comprobación solo busca los datos de la ficha. Releedlo: ¿alguien de su pueblo la reconocería?' : 'Reescribidlo contando solo qué le ayuda, y volved a comprobar.';
+  caja.appendChild(p);
+};
+document.getElementById('copiar').onclick = async e => {
+  try { await navigator.clipboard.writeText(document.getElementById('prompt').textContent); e.target.textContent = 'Copiado'; }
+  catch (err) { e.target.textContent = 'Selecciona el texto y cópialo a mano'; }
+};
+</script>
+</body>
+</html>
