@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Descanso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root { --carpeta: #27456B; --oscura: #1B3252; --tinta: #16181D; --fosfo: #FFE94A; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--carpeta); color: #fff;
+    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; justify-content: center; padding: 0 7vw;
+  }
+  .rotulo { font-size: 3.4vw; font-weight: 800; font-stretch: 110%; margin: 0; }
+  .reloj {
+    font-size: 27vw; line-height: .9; font-weight: 900; font-stretch: 112%;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.02em; margin: 1vh 0 3vh -0.8vw;
+  }
+  .reloj.apura { color: var(--fosfo); }
+  .vuelta { font-size: 3vw; font-weight: 700; margin: 0; min-height: 1.4em; }
+  .vuelta span { background: var(--fosfo); color: var(--tinta); padding: 0 .35em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  button {
+    font: inherit; font-size: 2.4vw; font-weight: 800; color: var(--tinta); background: var(--fosfo);
+    border: 0; border-radius: 0; padding: 1.2vw 2.4vw; cursor: pointer; margin-top: 4vh; align-self: flex-start;
+  }
+  button:focus-visible { outline: .4vw solid #fff; outline-offset: .3vw; }
+  .ajuste { position: fixed; right: 2vw; bottom: 2vh; font-size: 1.1vw; opacity: .55; }
+  .ajuste button { font-size: 1.1vw; padding: .3vw .8vw; margin: 0 0 0 .5vw; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); }
+</style>
+</head>
+<body>
+  <p class="rotulo" id="rotulo">Descanso</p>
+  <div class="reloj" id="reloj" role="timer" aria-live="off">20:00</div>
+  <p class="vuelta" id="vuelta"></p>
+  <button id="empezar">Empezar el descanso</button>
+  <div class="ajuste" id="ajuste">
+    <button data-mas="1" title="Añadir un minuto">+1 min</button><button data-mas="-1" title="Quitar un minuto">−1 min</button><button id="reiniciar">Reiniciar</button>
+  </div>
+
+<script>
+/* Cuenta atrás del descanso. Minutos por defecto: 20. Para cambiarlo: descanso.html?min=15
+   Empieza al pulsar el botón, la barra espaciadora o Intro. No suena. */
+const MIN = Math.max(1, Math.min(90, Number(new URLSearchParams(location.search).get('min')) || 20));
+const CLAVE = 'upe_descanso_fin';
+const reloj = document.getElementById('reloj'), vuelta = document.getElementById('vuelta'), boton = document.getElementById('empezar'), rotulo = document.getElementById('rotulo');
+let fin = null, tic = null;
+
+function pinta(seg) {
+  const s = Math.max(0, Math.ceil(seg));
+  reloj.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  reloj.classList.toggle('apura', s <= 60 && fin !== null);
+}
+function hora(ms) { return new Date(ms).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); }
+function avanza() {
+  const resto = (fin - Date.now()) / 1000;
+  pinta(resto);
+  if (resto <= 0) { clearInterval(tic); tic = null; rotulo.textContent = 'Volvemos'; vuelta.innerHTML = '<span>Seguimos con la skill, en directo.</span>'; }
+}
+function arranca(nuevoFin) {
+  fin = nuevoFin;
+  try { sessionStorage.setItem(CLAVE, String(fin)); } catch (e) {}
+  boton.hidden = true; rotulo.textContent = 'Descanso';
+  vuelta.innerHTML = '<span>Volvemos a las ' + hora(fin) + '.</span>';
+  clearInterval(tic); avanza(); if (fin > Date.now()) tic = setInterval(avanza, 250);
+}
+boton.onclick = () => arranca(Date.now() + MIN * 60000);
+document.addEventListener('keydown', e => { if (!fin && (e.code === 'Space' || e.code === 'Enter')) { e.preventDefault(); boton.click(); } });
+document.querySelectorAll('[data-mas]').forEach(b => b.onclick = () => { if (fin) arranca(Math.max(Date.now(), fin) + Number(b.dataset.mas) * 60000); });
+document.getElementById('reiniciar').onclick = () => {
+  clearInterval(tic); tic = null; fin = null;
+  try { sessionStorage.removeItem(CLAVE); } catch (e) {}
+  boton.hidden = false; rotulo.textContent = 'Descanso'; vuelta.textContent = ''; pinta(MIN * 60);
+};
+
+pinta(MIN * 60);
+// Si se recarga la página a mitad del descanso, sigue donde iba.
+try { const g = Number(sessionStorage.getItem(CLAVE)); if (g && g > Date.now() - 600000) arranca(g); } catch (e) {}
+</script>
+</body>
+</html>
