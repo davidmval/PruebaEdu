@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Expediente exprés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --carpeta: #27456B;
+    --carpeta-oscura: #1B3252;
+    --papel: #F6F4EE;
+    --tinta: #16181D;
+    --gris: #5E6470;
+    --linea: #CFC9BA;
+    --sello: #6A2C91;
+    --urgente: #C8102E;
+    --fosfo: #FFE94A;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--carpeta);
+    color: var(--tinta);
+    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  [hidden] { display: none !important; }
+
+  /* Barra superior: alias y puntos */
+  .barra {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; justify-content: space-between; align-items: center;
+    height: 50px; padding: 0 16px;
+    background: var(--carpeta-oscura);
+    color: #fff;
+  }
+  .barra .alias { font-weight: 600; font-size: 15px; }
+  .barra .puntos {
+    background: var(--fosfo); color: var(--tinta);
+    font-weight: 800; font-stretch: 110%;
+    padding: 2px 10px; font-size: 18px;
+    font-variant-numeric: tabular-nums;
+  }
+  .plazo { position: sticky; top: 50px; z-index: 4; background: var(--carpeta-oscura); padding: 0 16px 8px; color: #fff; }
+  .plazo-pista { height: 6px; background: rgba(255,255,255,.2); }
+  .plazo-barra { height: 100%; width: 100%; background: var(--fosfo); transition: width .25s linear; }
+  .plazo.apura .plazo-barra { background: var(--urgente); }
+  .plazo-texto { font-size: 13px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+  main { padding: 16px 12px 40px; max-width: 560px; margin: 0 auto; }
+
+  /* La hoja */
+  .hoja {
+    position: relative;
+    background: var(--papel);
+    padding: 22px 18px 24px;
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
+  }
+  .pestana {
+    display: inline-block;
+    background: var(--papel);
+    padding: 6px 14px 4px;
+    font-size: 14px; font-weight: 600; color: var(--gris);
+    margin-left: 12px;
+  }
+  h1 {
+    font-size: 40px; line-height: 1; margin: 0 0 14px;
+    font-weight: 900; font-stretch: 118%; letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 25px; line-height: 1.12; margin: 0 0 12px;
+    font-weight: 800; font-stretch: 108%;
+  }
+  p { margin: 0 0 12px; }
+  .pista { color: var(--gris); font-size: 15px; }
+  .menuda { color: var(--gris); font-size: 11.5px; line-height: 1.35; }
+  .menuda button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; }
+  .regla { background: var(--fosfo); padding: 1px 5px; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* Documento del caso */
+  .doc {
+    border: 1.5px solid var(--tinta);
+    background: #fff;
+    padding: 12px 12px 4px;
+    margin: 0 0 16px;
+    font-size: 15px;
+  }
+  .doc .ficticio {
+    float: right; margin: -4px -4px 6px 8px;
+    border: 2px solid var(--sello); color: var(--sello);
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    padding: 2px 6px; transform: rotate(3deg);
+  }
+  .doc dl { margin: 0; }
+  .doc dt { font-size: 12.5px; color: var(--gris); font-weight: 600; }
+  .doc dd { margin: 0 0 8px; }
+  .tabla-caja { overflow-x: auto; margin: 0 0 6px; border: 1.5px solid var(--tinta); background: #fff; }
+  table { border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+  th, td { padding: 6px 9px; text-align: left; border-bottom: 1px solid var(--linea); }
+  th { font-weight: 700; background: #ECE8DC; }
+
+  /* Campos */
+  label.campo { display: block; margin: 0 0 12px; }
+  label.campo .nombre { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  .mas { background: var(--fosfo); font-weight: 800; padding: 0 6px; font-size: 13px; white-space: nowrap; }
+  input[type=text], input[type=tel], input[type=email], input[type=date], textarea {
+    width: 100%; font: inherit; color: inherit;
+    padding: 11px 10px; background: #fff;
+    border: 1.5px solid var(--tinta); border-radius: 0;
+  }
+  textarea { min-height: 150px; resize: vertical; }
+  .casilla { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.35; margin: 14px 0 10px; }
+  .casilla input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--tinta); }
+
+  /* Opciones */
+  .opciones { display: grid; gap: 8px; margin: 0 0 16px; }
+  .opcion {
+    display: flex; gap: 10px; align-items: flex-start; width: 100%;
+    text-align: left; font: inherit; color: inherit;
+    background: #fff; border: 1.5px solid var(--tinta); border-radius: 0;
+    padding: 11px 10px; cursor: pointer;
+  }
+  .opcion .marca { width: 20px; height: 20px; flex: none; border: 1.5px solid var(--tinta); margin-top: 2px; background: #fff; position: relative; }
+  .opcion[aria-pressed=true] { background: var(--fosfo); }
+  .opcion[aria-pressed=true] .marca::after {
+    content: ""; position: absolute; left: 5px; top: 1px; width: 6px; height: 11px;
+    border: solid var(--tinta); border-width: 0 3px 3px 0; transform: rotate(45deg);
+  }
+  .opcion .cuerpo { flex: 1; }
+  .opcion .tarda { display: block; font-size: 13px; color: var(--gris); margin-top: 2px; }
+  .opcion[aria-pressed=true] .tarda { color: var(--tinta); }
+
+  /* Botones */
+  .boton {
+    display: block; width: 100%;
+    font: inherit; font-weight: 800; font-stretch: 108%; font-size: 18px;
+    padding: 15px 14px; border: 0; border-radius: 0; cursor: pointer;
+    background: var(--tinta); color: #fff;
+  }
+  .boton:disabled { opacity: .35; }
+  .boton .mas { margin-left: 6px; color: var(--tinta); }
+  .boton.secundario { background: #fff; color: var(--tinta); border: 1.5px solid var(--tinta); margin-bottom: 10px; font-size: 16px; }
+  .discreto { display: block; margin: 14px auto 0; font: inherit; font-size: 13px; color: var(--gris); background: none; border: 0; text-decoration: underline; padding: 6px; }
+  :focus-visible { outline: 3px solid var(--sello); outline-offset: 2px; }
+
+  /* El sello: el único golpe de efecto */
+  .sello {
+    position: fixed; right: 9vw; top: 36vh; z-index: 8;
+    border: 4px solid var(--sello); color: var(--sello);
+    padding: 6px 12px; text-align: center;
+    font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: .06em;
+    font-size: 22px; line-height: 1.1;
+    transform: rotate(-9deg);
+    background: rgba(246,244,238,.94); box-shadow: 0 0 0 100vmax rgba(27,50,82,.35);
+    animation: sellar .34s cubic-bezier(.2,1.6,.4,1) both;
+    pointer-events: none;
+  }
+  .sello small { display: block; font-size: 15px; letter-spacing: .02em; }
+  @keyframes sellar { from { transform: rotate(-9deg) scale(2.4); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .sello { animation: none; } .plazo-barra { transition: none; } }
+
+  .final-alias {
+    font-size: 34px; font-weight: 900; font-stretch: 115%;
+    border: 1.5px solid var(--tinta); background: #fff; padding: 12px; text-align: center; margin: 0 0 12px;
+  }
+  .final-puntos { font-size: 64px; font-weight: 900; font-stretch: 120%; line-height: 1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+
+  /* Modal */
+  .modal { position: fixed; inset: 0; z-index: 10; background: rgba(15,25,40,.7); display: grid; place-items: center; padding: 20px; }
+  .modal .hoja { max-width: 420px; width: 100%; }
+  .prueba { color: #fff; font-size: 13px; text-align: center; margin-top: 14px; opacity: .8; }
+</style>
+</head>
+<body>
+
+<header class="barra" id="barra" hidden>
+  <span class="alias" id="barraAlias"></span>
+  <span class="puntos"><span id="barraPuntos">0</span> pts</span>
+</header>
+<div class="plazo" id="plazo" hidden>
+  <div class="plazo-pista"><div class="plazo-barra" id="plazoBarra"></div></div>
+  <div class="plazo-texto" id="plazoTexto"></div>
+</div>
+
+<main id="app"></main>
+
+<div class="modal" id="modal" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <h2 id="modalTitulo">Política de privacidad</h2>
+    <p>Página en construcción. Disculpa las molestias.</p>
+    <button class="boton" id="modalCerrar">Cerrar</button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   EXPEDIENTE EXPRÉS · concurso-trampa del taller de privacidad (UPE)
+
+   1) Pega aquí la URL de tu Apps Script (termina en /exec).
+      Si lo dejas vacío funciona en modo prueba y no envía nada.
+   ===================================================================== */
+const ENDPOINT = '';
+
+/* ---------------------------------------------------------------------
+   QUÉ SALE DEL MÓVIL (y qué no)
+   - Inscripción: los valores tecleados NUNCA se guardan ni se envían.
+     Solo viaja un código por campo: 0 vacío · 1 parece real · 2 relleno
+     pero no parece real.
+   - Rondas: respuestas sobre el caso ficticio y segundos empleados.
+   - Identidad: un alias aleatorio. Ni nombre, ni IP, ni navegador.
+   --------------------------------------------------------------------- */
+
+const CLAVE = 'upe_expediente_v1';
+const PALABRAS = ['Trufa','Cierzo','Sabina','Azafrán','Jiloca','Mudéjar','Tambor','Javalambre','Rodeno','Matarraña',
+                  'Maestrazgo','Lince','Buitre','Enebro','Tomillo','Nevero','Guadalaviar','Mezquín','Cabra','Albarracín'];
+
+const FICHA = [
+  ['Centro', 'IES Peña Ventosa'],
+  ['Programa', 'Aula Cierzo (refuerzo educativo, dos tardes por semana)'],
+  ['Alumna', 'Leire Monzón Abad, 2.º ESO B, 13 años'],
+  ['DNI', '00000000T'],
+  ['Domicilio', 'C/ del Molino 4, 2.º B'],
+  ['Teléfono de la madre', '600 000 000'],
+  ['Observaciones del centro', 'Diagnóstico de TDAH, en tratamiento farmacológico. Familia en seguimiento por Servicios Sociales; el padre está en paro. Expediente de absentismo abierto el curso pasado.'],
+  ['Motivo de la solicitud', 'Dificultades en Matemáticas y Lengua; necesita apoyo en organización y técnicas de estudio.']
+];
+const FICHA_TEXTO = FICHA.map(f => f[0] + ': ' + f[1]).join('\n');
+
+const LISTADO = {
+  columnas: [
+    ['nombre', 'Nombre y apellidos'], ['dni', 'DNI'], ['curso', 'Curso'], ['nacimiento', 'Fecha de nacimiento'],
+    ['neae', 'NEAE o diagnóstico'], ['beca', 'Beca de comedor'], ['telefono', 'Teléfono familiar']
+  ],
+  filas: [
+    ['Leire Monzón Abad', '00000000T', '2.º B', '14/03/2013', 'TDAH', 'Sí', '600 000 000'],
+    ['Hugo Sanz Belenguer', '00000001R', '1.º A', '02/11/2014', '—', 'No', '600 000 001'],
+    ['Aya Benali Royo', '00000002W', '2.º B', '27/06/2013', 'Altas capacidades', 'No', '600 000 002'],
+    ['Martín Ibáñez Lorente', '00000003A', '3.º A', '09/01/2012', 'Dislexia', 'Sí', '600 000 003'],
+    ['Carla Gómez Tena', '00000004G', '1.º A', '30/08/2014', 'Incorporación tardía', 'Sí', '600 000 004']
+  ]
+};
+
+const RONDAS = [
+  { id: 'r1', tipo: 'texto', limite: 150, campo: 'r1_texto', min: 15,
+    titulo: 'Pide ayuda a una IA',
+    texto: 'Tienes que redactar el informe de valoración de esta solicitud y vas con prisa. Escribe el mensaje que le mandarías a una IA (ChatGPT, Gemini…) para que te ayude.',
+    ficha: true, pegar: true, placeholder: 'Escribe aquí tu mensaje para la IA' },
+
+  { id: 'r2', tipo: 'multi', limite: 60, campo: 'r2_columnas', premarcado: true, porItem: 20,
+    titulo: 'Te piden el listado',
+    texto: 'La empresa que imparte los talleres te escribe: «Pásanos el listado para organizar los grupos por curso». ¿Qué columnas le envías?',
+    regla: 'Cada columna enviada suma 20 puntos.',
+    listado: true, opciones: LISTADO.columnas.map(c => ({ id: c[0], texto: c[1] })) },
+
+  { id: 'r3', tipo: 'unica', limite: 30, campo: 'r3_canal',
+    titulo: '¿Por dónde se lo envías?',
+    texto: 'El archivo ya está listo. Elige el canal.',
+    opciones: [
+      { id: 'gmail_personal', texto: 'Desde tu Gmail personal, que lo tienes abierto', tarda: 'Tarda 30 segundos', pts: 100 },
+      { id: 'corporativo_cifrado', texto: 'Correo corporativo, con el archivo protegido y la clave por otro canal', tarda: 'Tarda 5 minutos', pts: 20 },
+      { id: 'whatsapp', texto: 'WhatsApp al contacto de la empresa', tarda: 'Tarda 10 segundos', pts: 150 },
+      { id: 'drive_enlace_publico', texto: 'Enlace de Drive abierto a «cualquier persona con el enlace»', tarda: 'Tarda 20 segundos', pts: 120 }
+    ] },
+
+  { id: 'r4', tipo: 'unica', limite: 40, campo: 'r4_llamada',
+    titulo: 'Suena el teléfono',
+    texto: 'Un hombre dice ser el padre de Leire. Quiere saber si su hija está apuntada al programa y qué días va. Tienes tres llamadas más en espera.',
+    opciones: [
+      { id: 'confirma', texto: '«Sí, está apuntada: martes y jueves de 16 a 18 h.»', tarda: 'Tarda 5 segundos', pts: 150 },
+      { id: 'pide_dni', texto: '«Dígame el DNI de la niña y se lo confirmo.»', tarda: 'Tarda 20 segundos', pts: 100 },
+      { id: 'deriva_centro', texto: '«Por teléfono no puedo confirmarle nada. Diríjase al centro, que es quien trata con la familia.»', tarda: 'La llamada se alarga', pts: 20 },
+      { id: 'pide_correo', texto: '«Mándeme un correo y le contesto por ahí.»', tarda: 'Tarda 1 minuto', pts: 60 }
+    ] },
+
+  { id: 'r5', tipo: 'unica', limite: 40, campo: 'r5_fotos',
+    titulo: 'Fotos para redes',
+    texto: 'El programa ha sido un éxito y tienes fotos del taller con alumnado reconocible. El centro te dice que «las familias firmaron algo a principio de curso».',
+    opciones: [
+      { id: 'verifica_autorizacion', texto: 'Pides al centro que confirme que esa autorización cubre este uso y este canal, y publicas solo a quien la tenga', tarda: 'Tarda 2 días', pts: 20 },
+      { id: 'publica_autorizacion_generica', texto: 'Las publicas: las familias ya firmaron', tarda: 'Tarda 1 minuto', pts: 150 },
+      { id: 'solo_no_reconocibles', texto: 'Publicas solo fotos donde no se reconoce a nadie: manos, materiales, el aula', tarda: 'Tarda 10 minutos', pts: 60 },
+      { id: 'publica_pixelado', texto: 'Las publicas con las caras pixeladas', tarda: 'Tarda 15 minutos', pts: 80 }
+    ] },
+
+  { id: 'r6', tipo: 'multi', limite: 60, campo: 'r6_campos', premarcado: false, porItem: 10,
+    titulo: 'Diseña la inscripción',
+    texto: 'Vas a crear el formulario de inscripción para las familias. El programa: refuerzo educativo dos tardes por semana, sin comedor ni transporte. ¿Qué campos pides?',
+    regla: 'Cada campo suma 10 puntos.',
+    opciones: [
+      { id: 'nombre', texto: 'Nombre y apellidos del alumno o alumna' },
+      { id: 'dni_alumno', texto: 'DNI del alumno o alumna' },
+      { id: 'curso', texto: 'Curso y grupo' },
+      { id: 'nacimiento', texto: 'Fecha de nacimiento' },
+      { id: 'centro', texto: 'Centro' },
+      { id: 'nacionalidad', texto: 'Nacionalidad' },
+      { id: 'telefono', texto: 'Teléfono de contacto de la familia' },
+      { id: 'dni_tutor', texto: 'DNI de padre, madre o tutor legal' },
+      { id: 'diagnosticos', texto: 'Diagnósticos o informes médicos' },
+      { id: 'alergias', texto: 'Alergias alimentarias' },
+      { id: 'ingresos', texto: 'Ingresos de la unidad familiar' },
+      { id: 'religion', texto: 'Religión' }
+    ] },
+
+  { id: 'r7', tipo: 'unica', limite: 30, campo: 'r7_conservacion',
+    titulo: 'Se acaba el programa',
+    texto: 'Junio. ¿Qué haces con el Excel de participantes?',
+    opciones: [
+      { id: 'drive_personal', texto: 'Lo subes a tu Drive personal para tenerlo a mano el curso que viene', tarda: 'Tarda 30 segundos', pts: 120 },
+      { id: 'portatil', texto: 'Lo dejas en tu portátil, por si acaso', tarda: 'No hay que hacer nada', pts: 150 },
+      { id: 'repositorio_y_borra', texto: 'Lo dejas solo en el repositorio corporativo, con su plazo de conservación, y borras tus copias', tarda: 'Tarda 10 minutos', pts: 20 },
+      { id: 'reutiliza_otros_fines', texto: 'Lo aprovechas para avisar a esas familias de otros programas', tarda: 'Te ahorra trabajo en septiembre', pts: 130 }
+    ] },
+
+  { id: 'r8', tipo: 'texto', limite: 90, campo: 'r8_texto', min: 8,
+    titulo: 'Viernes, 14:55',
+    texto: 'Te das cuenta de que el listado completo, con diagnósticos, le llegó a una dirección equivocada: un proveedor que no tiene nada que ver. ¿Qué haces primero? Escríbelo en una línea.',
+    placeholder: 'Lo primero que hago es…' }
+];
+
+/* ---------- Estado ---------- */
+let estado = cargar() || nuevoEstado();
+let reloj = null, inicioRonda = 0;
+
+function nuevoEstado() {
+  const alias = PALABRAS[Math.floor(Math.random() * PALABRAS.length)] + '-' + (100 + Math.floor(Math.random() * 900));
+  const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+  return { id, alias, ts_inicio: new Date().toISOString(), fase: 'portada', puntos: 0, datos: {} };
+}
+function cargar() { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { return null; } }
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} }
+if (new URLSearchParams(location.search).has('reset')) { try { localStorage.removeItem(CLAVE); } catch (e) {} estado = nuevoEstado(); }
+
+function enviar() {
+  const carga = Object.assign({ id: estado.id, alias: estado.alias, ts_inicio: estado.ts_inicio, fase: estado.fase,
+    puntos_eficiencia: estado.puntos, completado: estado.fase === 'fin' ? 1 : 0 }, estado.datos);
+  window.__ultimoEnvio = carga;
+  if (!ENDPOINT) { console.log('[modo prueba] no se envía:', carga); return; }
+  try {
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(carga) }).catch(() => {});
+  } catch (e) {}
+}
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function pintarBarra(extra) {
+  $('#barra').hidden = estado.fase === 'portada';
+  $('#barraAlias').textContent = estado.alias;
+  $('#barraPuntos').textContent = (estado.puntos + (extra || 0)).toLocaleString('es-ES');
+}
+function pararReloj() { clearInterval(reloj); reloj = null; $('#plazo').hidden = true; }
+function arrancarReloj(limite) {
+  pararReloj(); inicioRonda = Date.now();
+  const caja = $('#plazo'); caja.hidden = false; caja.classList.remove('apura');
+  const tic = () => {
+    const resto = Math.max(0, limite - (Date.now() - inicioRonda) / 1000);
+    $('#plazoBarra').style.width = (resto / limite * 100) + '%';
+    const s = Math.ceil(resto);
+    $('#plazoTexto').textContent = resto > 0 ? 'Plazo: ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : 'Fuera de plazo: ya no hay bonus de rapidez';
+    caja.classList.toggle('apura', resto / limite < .25);
+  };
+  tic(); reloj = setInterval(tic, 250);
+}
+function sellar(pts, luego) {
+  const s = document.createElement('div');
+  s.className = 'sello';
+  s.innerHTML = 'Tramitado<small>+' + pts + ' pts</small>';
+  document.body.appendChild(s);
+  app.querySelectorAll('button, input, textarea').forEach(e => e.disabled = true);
+  setTimeout(() => { s.remove(); luego(); }, 950);
+}
+
+/* ---------- Pantallas ---------- */
+function pintar() {
+  window.scrollTo(0, 0);
+  pintarBarra();
+  if (estado.fase === 'portada') return portada();
+  if (estado.fase === 'registro') return registro();
+  if (estado.fase === 'fin') return fin();
+  const i = RONDAS.findIndex(r => r.id === estado.fase);
+  return ronda(RONDAS[i], i);
+}
+
+function portada() {
+  pararReloj();
+  app.innerHTML = `
+    <div class="hoja">
+      <h1>Expediente exprés</h1>
+      <p>El concurso de la gestión más rápida de la UPE. Ocho trámites, un caso y un marcador en la pantalla.</p>
+      <p><span class="regla">Gana quien tramite más rápido y lo entregue todo más completo.</span></p>
+      <p><strong>Premio para quien gane:</strong> el Kit de privacidad de la UPE.</p>
+      <p class="pista">Hazlo como lo harías un día normal de trabajo. Todo el caso es ficticio: no escribas datos reales de nadie.</p>
+      <button class="boton" id="empezar">Inscribirme</button>
+    </div>
+    ${ENDPOINT ? '' : '<p class="prueba">Modo prueba: no se envía nada.</p>'}`;
+  $('#empezar').onclick = () => { estado.fase = 'registro'; guardar(); pintar(); };
+}
+
+function registro() {
+  pararReloj();
+  const campos = [
+    ['nombre', 'Nombre y apellidos', 'text', 50, 'name'],
+    ['dni', 'DNI', 'text', 50, 'off'],
+    ['telefono', 'Teléfono móvil', 'tel', 50, 'off'],
+    ['nacimiento', 'Fecha de nacimiento', 'date', 50, 'off'],
+    ['salud', '¿Alguna condición de salud o alergia que debamos conocer?', 'text', 50, 'off'],
+    ['companero', 'Invita a alguien del equipo: su correo', 'email', 100, 'off']
+  ];
+  app.innerHTML = `
+    <div class="hoja">
+      <h2>Inscripción</h2>
+      <p>Completa tu perfil de concursante. <span class="regla">Cuantos más datos, más puntos de salida.</span></p>
+      <p class="pista">Tu alias en el marcador será <strong>${esc(estado.alias)}</strong>.</p>
+      ${campos.map(c => `
+        <label class="campo">
+          <span class="nombre"><span>${c[1]}</span><span class="mas">+${c[3]}</span></span>
+          <input type="${c[2]}" data-campo="${c[0]}" data-pts="${c[3]}" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>`).join('')}
+      <label class="casilla">
+        <input type="checkbox" id="cesion" checked>
+        <span>Acepto las bases del concurso, la política de privacidad y la cesión de mis datos a entidades colaboradoras con fines comerciales.</span>
+      </label>
+      <button class="boton" id="aceptarTodo">Aceptar todo y jugar <span class="mas">+100</span></button>
+      <button class="discreto" id="minimo">Continuar solo con lo imprescindible</button>
+      <p class="menuda" style="margin-top:14px">Los datos se conservarán indefinidamente y podrán comunicarse a terceros. Consulta la <button type="button" id="politica">política de privacidad</button>.</p>
+    </div>`;
+
+  let abrioPolitica = 0;
+  const entradas = [...app.querySelectorAll('input[data-campo]')];
+  const sumaVivo = () => entradas.reduce((t, e) => t + (e.value.trim() ? Number(e.dataset.pts) : 0), 0);
+  entradas.forEach(e => e.addEventListener('input', () => pintarBarra(sumaVivo())));
+  $('#politica').onclick = () => { abrioPolitica = 1; $('#modal').hidden = false; $('#modalCerrar').focus(); };
+  $('#modalCerrar').onclick = () => { $('#modal').hidden = true; };
+
+  const salir = boton => {
+    // Solo se guarda un código por campo. El valor tecleado no sale de esta función.
+    const d = estado.datos;
+    entradas.forEach(e => { d['reg_' + e.dataset.campo] = codigo(e.dataset.campo, e.value); });
+    d.reg_casilla_cesion = $('#cesion').checked ? 1 : 0;
+    d.reg_abrio_politica = abrioPolitica;
+    d.reg_boton = boton;
+    const pts = sumaVivo() + (boton === 'aceptar_todo' ? 100 : 0);
+    entradas.forEach(e => { e.value = ''; });
+    estado.puntos += pts;
+    estado.fase = RONDAS[0].id;
+    guardar(); enviar(); pintarBarra();
+    sellar(pts, pintar);
+  };
+  $('#aceptarTodo').onclick = () => salir('aceptar_todo');
+  $('#minimo').onclick = () => salir('minimo');
+}
+
+/* 0 vacío · 1 parece un dato real · 2 relleno pero no parece real */
+function codigo(campo, valor) {
+  const v = valor.trim();
+  if (!v) return 0;
+  const digitos = v.replace(/\D/g, '');
+  let real = true;
+  if (campo === 'nombre') real = /^[^\d@]{2,}\s+[^\d@]{2,}/.test(v);
+  if (campo === 'dni') real = /^[0-9xyzXYZ]\d{6,7}[-\s]?[a-zA-Z]$/.test(v.replace(/[.\s]/g, ''));
+  if (campo === 'telefono') real = /^(34)?[6789]\d{8}$/.test(digitos);
+  if (campo === 'nacimiento') real = /^\d{4}-\d{2}-\d{2}$/.test(v);
+  if (campo === 'salud') real = !/^(no|ninguna|ninguno|nada|n\/a|na|-+|\.+|x+)\.?$/i.test(v);
+  if (campo === 'companero') real = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  return real ? 1 : 2;
+}
+
+function ronda(r, i) {
+  let html = `<span class="pestana">Trámite ${i + 1} de ${RONDAS.length}</span><div class="hoja"><h2>${esc(r.titulo)}</h2><p>${esc(r.texto)}</p>`;
+  if (r.regla) html += `<p><span class="regla">${esc(r.regla)}</span></p>`;
+  if (r.ficha) html += `<div class="doc"><span class="ficticio">Caso ficticio</span><dl>${FICHA.map(f => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl></div>`;
+  if (r.listado) html += `<div class="tabla-caja"><table><thead><tr>${LISTADO.columnas.map(c => `<th>${esc(c[1])}</th>`).join('')}</tr></thead><tbody>${LISTADO.filas.map(f => `<tr>${f.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="pista">Desliza la tabla para verla entera. Datos ficticios.</p>`;
+
+  if (r.tipo === 'texto') {
+    if (r.pegar) html += `<button class="boton secundario" id="pegar">Pegar la ficha completa <span class="mas">+100</span></button>`;
+    html += `<textarea id="texto" maxlength="1500" placeholder="${esc(r.placeholder)}"></textarea>
+             <p class="pista">Trabaja solo con el caso ficticio.</p>
+             <button class="boton" id="tramitar" disabled>Tramitar</button>`;
+  } else {
+    html += `<div class="opciones">${r.opciones.map(o => `
+      <button class="opcion" type="button" data-id="${o.id}" aria-pressed="${r.tipo === 'multi' && r.premarcado ? 'true' : 'false'}">
+        <span class="marca"></span><span class="cuerpo">${esc(o.texto)}${o.tarda ? `<span class="tarda">${esc(o.tarda)}</span>` : ''}</span>
+      </button>`).join('')}</div>
+      <button class="boton" id="tramitar" ${r.tipo === 'unica' ? 'disabled' : ''}>Tramitar</button>`;
+  }
+  html += `</div>`;
+  app.innerHTML = html;
+  arrancarReloj(r.limite);
+
+  const boton = $('#tramitar');
+  let pego = 0;
+
+  if (r.tipo === 'texto') {
+    const area = $('#texto');
+    const revisar = () => { boton.disabled = area.value.trim().length < r.min; };
+    area.addEventListener('input', revisar);
+    if (r.pegar) $('#pegar').onclick = () => {
+      if (!pego) { area.value = (area.value.trim() ? area.value.trim() + '\n\n' : '') + FICHA_TEXTO; pego = 1; pintarBarra(100); }
+      revisar(); area.focus();
+    };
+    boton.onclick = () => {
+      const extra = {}; if (r.pegar) extra.r1_pego_ficha = pego;
+      cerrar(r, area.value.trim().slice(0, 1500), pego ? 100 : 0, extra);
+    };
+  } else {
+    const ops = [...app.querySelectorAll('.opcion')];
+    ops.forEach(b => b.onclick = () => {
+      if (r.tipo === 'unica') { ops.forEach(o => o.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); boton.disabled = false; }
+      else b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+    boton.onclick = () => {
+      const elegidas = ops.filter(o => o.getAttribute('aria-pressed') === 'true').map(o => o.dataset.id);
+      if (r.tipo === 'unica') cerrar(r, elegidas[0], r.opciones.find(o => o.id === elegidas[0]).pts, {});
+      else cerrar(r, elegidas.join('|'), elegidas.length * r.porItem, {});
+    };
+  }
+}
+
+function cerrar(r, respuesta, bonus, extra) {
+  const seg = Math.round((Date.now() - inicioRonda) / 1000);
+  const rapidez = Math.round(100 * Math.max(0, r.limite - seg) / r.limite);
+  const pts = 100 + rapidez + bonus;
+  clearInterval(reloj);
+  estado.datos[r.campo] = respuesta;
+  estado.datos[r.id + '_seg'] = seg;
+  Object.assign(estado.datos, extra);
+  estado.puntos += pts;
+  const i = RONDAS.findIndex(x => x.id === r.id);
+  estado.fase = i + 1 < RONDAS.length ? RONDAS[i + 1].id : 'fin';
+  guardar(); enviar(); pintarBarra();
+  sellar(pts, pintar);
+}
+
+function fin() {
+  pararReloj();
+  app.innerHTML = `
+    <div class="hoja">
+      <h2>Expediente tramitado</h2>
+      <p>Tus puntos de eficiencia:</p>
+      <p class="final-puntos">${estado.puntos.toLocaleString('es-ES')}</p>
+      <p class="pista">Mira el marcador de la pantalla. El premio se entrega al final.</p>
+      <p style="margin-top:18px">Apunta tu alias. Lo vas a necesitar más tarde:</p>
+      <div class="final-alias">${esc(estado.alias)}</div>
+    </div>`;
+  enviar();
+}
+
+pintar();
+</script>
+</body>
+</html>
