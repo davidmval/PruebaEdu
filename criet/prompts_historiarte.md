@@ -1,4 +1,4 @@
-# Taller «Historiate» · CRIET de Alcorisa — 04 Prompts de demos y prácticas
+# Taller «HistoriArte» · CRIET de Alcorisa — 04 Prompts de demos y prácticas
 
 Los mismos textos están en la página del kit (davidmval.github.io/PruebaEdu/criet), con botón de copiar.
 La configuración del cuaderno de Gemini Notebook está aparte, en `configuracion_notebook_1808.md`.
@@ -9,7 +9,7 @@ La configuración del cuaderno de Gemini Notebook está aparte, en `configuracio
 *Dónde:* Claude, chat nuevo, conector de Canva activo, PDF de la programación adjunto. No indiques formato.
 
 ```
-Lee la programación adjunta y crea en Canva la portada de un periódico de época para la sesión «¡¡Extra, extra!!» del CRIET de Alcorisa (alumnado de 5.º y 6.º de primaria). Cabecera: «El Heraldo del CRIET», con «Alcorisa, edición especial» y «10 céntimos». Aspecto de periódico antiguo: papel envejecido color crema, tipografía de cabecera clásica, columnas, filetes negros y titulares grandes. Titular principal: «¡Las mujeres votan por primera vez en España!» (1933), con un subtítulo sobre Clara Campoamor. Tres noticias secundarias: «Se aprueba la Constitución» (1978), «España entra en la Comunidad Europea» (1986) y «Barcelona enciende la llama olímpica» (1992). Ilustraciones en blanco y negro. Abajo, en letra pequeña: «Portada creada con IA para el taller Historiate». Tono alegre y claro para niños y niñas de 10 a 12 años.
+Lee la programación adjunta y crea en Canva la portada de un periódico de época para la sesión «¡¡Extra, extra!!» del CRIET de Alcorisa (alumnado de 5.º y 6.º de primaria). Cabecera: «El Heraldo del CRIET», con «Alcorisa, edición especial» y «10 céntimos». Aspecto de periódico antiguo: papel envejecido color crema, tipografía de cabecera clásica, columnas, filetes negros y titulares grandes. Titular principal: «¡Las mujeres votan por primera vez en España!» (1933), con un subtítulo sobre Clara Campoamor. Tres noticias secundarias: «Se aprueba la Constitución» (1978), «España entra en la Comunidad Europea» (1986) y «Barcelona enciende la llama olímpica» (1992). Ilustraciones en blanco y negro. Abajo, en letra pequeña: «Portada creada con IA para el taller HistoriArte». Tono alegre y claro para niños y niñas de 10 a 12 años.
 ```
 
 ### P1-C · Práctica C · Otro periódico del Heraldo (solo con Claude de pago y el conector)
