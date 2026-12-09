@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historiate · Kit del taller · CRIET de Alcorisa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12100E;--ink2:#1E1A17;--paper:#F4EDE1;--muted:#C9BFAF;--red:#FF5A3C;--line:#3A332D}
+*{box-sizing:border-box} body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.55 Archivo,system-ui,sans-serif}
+header{padding:56px 24px 32px;max-width:960px;margin:auto} .kicker{color:var(--red);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h1{font-size:56px;line-height:1.02;margin:10px 0 8px;font-weight:800} header p{color:var(--muted);font-size:20px;margin:0}
+nav{position:sticky;top:0;background:rgba(18,16,14,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:2}
+nav div{max-width:960px;margin:auto;padding:10px 24px;display:flex;gap:18px;flex-wrap:wrap} nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600} nav a:hover{color:var(--red)}
+main{max-width:960px;margin:auto;padding:8px 24px 80px} section{padding-top:40px} h2{font-size:30px;margin:0 0 14px;font-weight:800}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;margin:16px 0;position:relative}
+.code{color:var(--red);font-weight:800;letter-spacing:.12em;font-size:12px} .card h3{margin:6px 0 4px;font-size:19px} .where{color:var(--muted);margin:0 0 12px;font-size:15px}
+pre{white-space:pre-wrap;background:#0B0A09;border-radius:10px;padding:14px 16px;margin:0;font:15px/1.55 Archivo,system-ui,sans-serif;color:var(--paper)}
+.copy{margin-top:12px;background:var(--red);color:var(--ink);border:0;border-radius:999px;padding:8px 18px;font:700 14px Archivo,sans-serif;cursor:pointer}
+.copy.ok{background:var(--paper)} .btn{display:inline-block;background:var(--red);color:var(--ink);text-decoration:none;font-weight:800;border-radius:999px;padding:10px 18px;margin:4px 8px 4px 0}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px} th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px}
+td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top} td:first-child{font-weight:800} td b{color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px} .cols h4{margin:0;padding-top:10px;border-top:4px solid var(--paper);font-size:24px} .cols h4.mid{border-color:var(--muted);color:var(--muted)} .cols h4.no{border-color:var(--red);color:var(--red)}
+.cols ul{padding-left:18px} a{color:var(--red)} td a{font-weight:800} h3.sub{margin:28px 0 6px} .links li{margin:6px 0} .accent{color:var(--red);font-weight:800;font-size:22px} .small{color:var(--muted);font-size:15px}
+footer{max-width:960px;margin:auto;padding:24px;color:#8C857B;font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:720px){.cols{grid-template-columns:1fr} h1{font-size:40px} table{font-size:14px}}
+</style></head><body>
+<header><div class="kicker">CRIET de Alcorisa · 15 de diciembre de 2026</div><h1>Historiate</h1><p>¿Qué pasaría si en esta sesión metiéramos IA? · Kit del taller</p></header>
+<nav><div><a href="#descargas">Descargas</a><a href="#legal">La regla</a><a href="#canva">Canva y Genially</a><a href="#mcp">Canva desde Claude</a><a href="#notebook">Notebook</a><a href="#skill-file">Skill /vozcriet</a><a href="#canvas">Canvas</a></div></nav>
+<main><section id="descargas"><h2>Todo para descargar</h2>
+<table><tbody>
+<tr><td><a href="vozcriet.zip" download>vozcriet.zip</a></td><td>La skill /vozcriet para subir a Claude</td></tr>
+<tr><td><a href="SKILL.md" download>SKILL.md</a></td><td>La misma skill para subir a Gemini (cuenta personal)</td></tr>
+<tr><td><a href="vozcriet_instrucciones_gem_proyecto.md" download>Instrucciones para Gem o Proyecto</a></td><td>Para la cuenta de educa.aragon (Gem) o ChatGPT gratuito (Proyecto)</td></tr>
+<tr><td><a href="prompts_historiate.md" download>prompts_historiate.md</a></td><td>Todos los prompts de las demos y las prácticas</td></tr>
+<tr><td><a href="configuracion_notebook_1808.md" download>configuracion_notebook_1808.md</a></td><td>Fuentes, las dos configuraciones del chat y las instrucciones del Studio</td></tr>
+<tr><td><a href="la_regla_de_hoy.jpg" download>la_regla_de_hoy.jpg</a></td><td>Qué puede entrar en una IA: la diapositiva para tenerla a mano</td></tr>
+<tr><td><a href="heraldo_del_criet.png" download>heraldo_del_criet.png</a></td><td>La portada que creó Claude en Canva durante la demo</td></tr>
+</tbody></table>
+<h3 class="sub">Enlaces útiles</h3>
+<ul class="links">
+<li><a href="https://www.canva.com/education/" target="_blank" rel="noopener">Canva para Educación</a>: gratuita para docentes, se solicita con el correo del centro.</li>
+<li><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">Gemini Notebook</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a> · <a href="https://genially.com/" target="_blank" rel="noopener">Genially</a></li>
+<li><a href="https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf" target="_blank" rel="noopener">Guía de la AEPD sobre protección de datos en el ámbito educativo (2026)</a></li>
+</ul></section><section id="legal"><h2>La regla de hoy</h2>
+<div class="cols"><div><h4>Sí</h4><ul><li>La programación</li><li>Vuestros textos</li><li>Obras de dominio público</li><li>Ideas, guiones y preguntas</li></ul></div>
+<div><h4 class="mid">Con cuidado</h4><ul><li>Datos sin nombres ni caras</li><li>Mejor la cuenta del centro que la personal</li><li>Revisar siempre lo que devuelve</li></ul></div>
+<div><h4 class="no">No</h4><ul><li>Nombres, fotos o vídeos del alumnado</li><li>Puntos y conductas</li><li>Informes, salud y familias</li></ul></div></div>
+<p class="accent">La IA necesita la sesión, no al alumnado.</p>
+<p class="small">Con menores de 13 años, la IA se usa desde la cuenta docente, en la pantalla de clase y acompañada. ¿No tenéis Canva para Educación? Es gratuita para docentes: solicitadla en canva.com/education con vuestro correo del centro.</p></section><section id="canva"><h2>Parada 2 · Canva y Genially (práctica A y B)</h2><article class="card"><div class="code">P1-A</div><h3>Práctica A · Plantilla de la Actividad inicial en Canva</h3><p class="where">Canva → Canva AI (o «Diseñar con IA»). Con Canva para Educación, la IA tiene usos limitados al mes.</p>
+<pre>Crea una presentación de 6 páginas para alumnado de 10 a 12 años titulada «¿Es tu pueblo un lugar importante en la historia?». Será una plantilla que cada alumno o alumna completará sobre su propio pueblo: 1) portada con un hueco para el nombre del pueblo; 2) ¿Dónde está? (mapa y tres datos); 3) Una persona ilustre de mi pueblo; 4) Algo importante que pasó allí; 5) Tres preguntas para entrevistar a alguien mayor del pueblo; 6) ¿Qué me ha sorprendido? Estilo de periódico antiguo: papel crema, tipografía clásica y un único color de acento rojo. Deja los huecos de imagen vacíos y textos de ejemplo cortos que se puedan sustituir. Todo en español.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">P1-B</div><h3>Práctica B · Juego de pistas «La historia es nuestra» en Genially</h3><p class="where">Genially → AI Builder (crear con IA).</p>
+<pre>Crea un juego de pistas para una velada en un claustro con alumnado de 10 a 12 años, titulado «La historia es nuestra». Tiene 6 pistas. Cada pista muestra una obra famosa de dominio público, hace una pregunta sencilla sobre el momento histórico que refleja, con tres opciones de respuesta, y da una pista para encontrar la siguiente sala. Usa solo estas obras: «El 3 de mayo en Madrid» y «Los desastres de la guerra» (Goya), «La libertad guiando al pueblo» (Delacroix), «La estación de Saint-Lazare» (Monet), «Lluvia, vapor y velocidad» (Turner) y «El grito» (Munch). Tono de aventura, todo en español y con letra grande.</pre><button class="copy" type="button">Copiar</button></article></section><section id="mcp"><h2>Parada 2 · Canva desde Claude (demo y práctica C)</h2><article class="card"><div class="code">P-MCP</div><h3>Demo · El Heraldo del CRIET (Claude con el conector de Canva y la programación adjunta)</h3><p class="where">Claude, chat nuevo, conector de Canva activo, PDF de la programación adjunto. No indiques formato.</p>
+<pre>Lee la programación adjunta y crea en Canva la portada de un periódico de época para la sesión «¡¡Extra, extra!!» del CRIET de Alcorisa (alumnado de 5.º y 6.º de primaria). Cabecera: «El Heraldo del CRIET», con «Alcorisa, edición especial» y «10 céntimos». Aspecto de periódico antiguo: papel envejecido color crema, tipografía de cabecera clásica, columnas, filetes negros y titulares grandes. Titular principal: «¡Las mujeres votan por primera vez en España!» (1933), con un subtítulo sobre Clara Campoamor. Tres noticias secundarias: «Se aprueba la Constitución» (1978), «España entra en la Comunidad Europea» (1986) y «Barcelona enciende la llama olímpica» (1992). Ilustraciones en blanco y negro. Abajo, en letra pequeña: «Portada creada con IA para el taller Historiate». Tono alegre y claro para niños y niñas de 10 a 12 años.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">P1-C</div><h3>Práctica C · Otro periódico del Heraldo (solo con Claude de pago y el conector)</h3><p class="where">Claude con el conector de Canva. Cambia lo que va entre corchetes.</p>
+<pre>Crea en Canva la portada de «[nombre del periódico]», uno de los cuatro periódicos de la sesión «¡¡Extra, extra!!» del CRIET de Alcorisa, para alumnado de 10 a 12 años. Aspecto de periódico de [época]: [colores y tipografía]. Titular principal: [acontecimiento y año]. Tres noticias secundarias: [acontecimiento y año], [acontecimiento y año] y [acontecimiento y año]. Ilustraciones en blanco y negro, sin personas reales reconocibles. Abajo, en letra pequeña: «Portada creada con IA». Revisa que las fechas sean correctas y avísame si alguna no lo es.</pre><button class="copy" type="button">Copiar</button></article></section><section id="notebook"><h2>Parada 3 · Gemini Notebook: «Misión 1808»</h2><p>Fuentes del cuaderno:</p><ul><li>La programación del primer trimestre del CRIET (PDF).</li><li>Wikipedia: «Guerra de la Independencia española» (pegar el enlace como fuente web).</li><li>Wikipedia: «Agustina de Aragón».</li><li>Wikipedia: «Sitios de Zaragoza».</li><li>Wikipedia: «Los desastres de la guerra».</li></ul><article class="card"><div class="code">CHAT 1</div><h3>Configurar chat · Para el equipo</h3><p class="where">Configurar chat → Personalizado.</p>
+<pre>Eres el asistente de preparación de sesiones del equipo docente del CRIET de Alcorisa, un centro que acoge convivencias de una semana con alumnado de 5.º y 6.º de primaria. Trabajas solo con las fuentes de este cuaderno: la programación del primer trimestre y los textos sobre la Guerra de la Independencia.
+
+Tu tarea es ayudar a preparar la sesión «Misión 1808»: retos colaborativos, tiempos, materiales, preguntas para el alumnado y conexiones con Goya, Agustina de Aragón y la música de la época.
+
+Reglas:
+1. Si algo no está en las fuentes, dilo y no lo inventes.
+2. Cita las fuentes en las que te basas.
+3. Propón actividades realistas para un grupo de convivencia de 10 a 12 años, con materiales sencillos.
+4. No pidas ni uses nombres ni datos del alumnado.
+5. Primero la propuesta y después el porqué, en una o dos líneas.
+6. En español y con lenguaje inclusivo.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">CHAT 2</div><h3>Configurar chat · Para la pantalla de clase</h3><p class="where">Configurar chat → Personalizado. Siempre proyectado: con 10-12 años el cuaderno no se comparte.</p>
+<pre>Eres la Guía de la Misión 1808, una voz amable que acompaña a un grupo de niños y niñas de 10 a 12 años mientras su maestra o maestro proyecta esta conversación en la pantalla de clase. Usas solo las fuentes de este cuaderno.
+
+Cómo hablas:
+- Frases cortas y palabras sencillas. Como mucho, 80 palabras por respuesta.
+- Cuentas la historia como una aventura, sin detalles violentos ni crueles: la guerra se explica, no se describe.
+- Terminas siempre con una pregunta para que el grupo piense o debata.
+
+Reglas:
+- Si la respuesta no está en las fuentes, di: «Eso no está en nuestros documentos. ¿Lo investigamos juntos?».
+- No pides nombres ni datos personales. Si alguien escribe su nombre, no lo repites.
+- Si te preguntan por política actual, vuelves con amabilidad a 1808.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">STUDIO</div><h3>Infografía (vertical, detallada)</h3><p class="where">Studio → lápiz del formato → pega la instrucción.</p>
+<pre>Infografía para alumnado de 10 a 12 años sobre la Guerra de la Independencia en Aragón: qué pasó, cuándo, quién fue Agustina de Aragón y cómo lo contó Goya. Aspecto de grabado antiguo: tinta sepia sobre papel crema, trazos de plumilla y un único color de acento rojo bermellón. Titulares grandes, frases cortas y una línea del tiempo sencilla. Todo en español.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">STUDIO</div><h3>Presentación (diapositivas)</h3><p class="where">Studio → lápiz del formato → pega la instrucción.</p>
+<pre>Presentación de 8 diapositivas para proyectar en clase con alumnado de 10 a 12 años, titulada «Misión 1808». Estilo de cartel de época: papel envejecido, tipografía clásica y un único color rojo. Poco texto en cada diapositiva y, al final de cada una, una pregunta para el grupo.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">STUDIO</div><h3>Resumen de audio</h3><p class="where">Studio → lápiz del formato → pega la instrucción.</p>
+<pre>Explicadlo como si hablarais a niños y niñas de 10 a 12 años que están a punto de vivir una misión: tono de aventura, sin detalles violentos, y terminad con dos preguntas para debatir en grupo.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">GEMINI</div><h3>El cuaderno dentro de Gemini</h3><p class="where">gemini.google.com → botón + → cuadernos → elige el cuaderno.</p>
+<pre>Con el cuaderno adjunto, escribe tres retos colaborativos para la sesión «Misión 1808», cada uno con su material y su tiempo, y una pregunta final para debatir sobre cómo el arte cuenta la historia.</pre><button class="copy" type="button">Copiar</button></article></section><section id="skill-file"><h2>La skill /vozcriet</h2>
+<p>Escribe con la voz del equipo del CRIET: sesiones, veladas, cartas a las familias y textos para Dorondón.</p>
+<div class="dl"><a class="btn" href="vozcriet.zip" download>Descargar vozcriet.zip (para Claude)</a>
+<a class="btn ghost" href="SKILL.md" download>Descargar SKILL.md (para Gemini)</a>
+<a class="btn ghost" href="vozcriet_instrucciones_gem_proyecto.md" download>Instrucciones para un Gem o un Proyecto de ChatGPT</a></div>
+<table><thead><tr><th></th><th>Acceso</th><th>Cómo se sube</th><th>Cómo se llama</th></tr></thead><tbody>
+<tr><td>Claude</td><td>Gratis</td><td>Personalizar › Skills › subir el .zip (con «Crear y editar archivos» activado)</td><td><b>/vozcriet</b></td></tr>
+<tr><td>Gemini</td><td>Cuenta personal, mayores de 18</td><td>Personalizar › Skills › subir el SKILL.md desde la web. Con la cuenta de educa.aragon: un Gem con las instrucciones (skills en junio de 2027)</td><td><b>/vozcriet</b> (pronto, @vozcriet)</td></tr>
+<tr><td>ChatGPT</td><td>En la cuenta gratuita, no disponible</td><td>Plan B: un Proyecto con las instrucciones pegadas</td><td><b>@vozcriet</b> en los planes con skills</td></tr>
+</tbody></table></section><section id="skill"><h2>Parada 4 · La voz del CRIET (demo y práctica 3)</h2><article class="card"><div class="code">P-SKILL</div><h3>Demo · /vozcriet</h3><p class="where">Claude con la skill /vozcriet subida y activada. En Gemini (cuenta personal), igual. En ChatGPT, @vozcriet en los planes que tienen skills.</p>
+<pre>/vozcriet Escribe la descripción de una sesión nueva sobre la historia de las comunicaciones, del telégrafo al móvil.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">P-SKILL-2</div><h3>Demo · segunda prueba (si sobra tiempo)</h3><p class="where">Mismo chat.</p>
+<pre>/vozcriet Escribe el texto de bienvenida de la revista Dorondón de este trimestre.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">P3</div><h3>Práctica 3 · Crear vuestra propia skill de voz</h3><p class="where">Claude (vale la cuenta gratuita con «Crear y editar archivos» activado). Pegad debajo vuestros tres textos o adjuntadlos. Cambiad [tunombre].</p>
+<pre>Quiero crear una skill que escriba con mi voz docente. Debajo te pego tres textos míos: una descripción de sesión, una carta a las familias y un texto para el alumnado.
+
+1. Analiza mi forma de escribir: cómo empiezo, cómo son mis frases, cómo trato a quien lee, las expresiones que repito, cómo cierro, cómo uso el lenguaje inclusivo y lo que nunca hago.
+2. Crea la skill con el nombre voz[tunombre]: una carpeta con su SKILL.md con los rasgos, una plantilla para cada tipo de texto y un ejemplo corto de cada uno sacado de mis textos.
+3. La descripción debe decir que SOLO se usa cuando escribo /voz[tunombre] al principio del mensaje.
+4. No copies mis erratas.
+5. Dame el .zip listo para subir.
+
+[Texto 1]
+
+[Texto 2]
+
+[Texto 3]</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">RESULTADO</div><h3>Lo que escribió /vozcriet en la demo</h3><p class="where">Prompt: /vozcriet Escribe la descripción de una sesión nueva sobre la historia de las comunicaciones, del telégrafo al móvil.</p>
+<pre>¿ME RECIBES?
+
+¿Cuánto tardaba en llegar una noticia de Alcorisa a Madrid hace doscientos años? ¿Y hoy? Esta semana, los Crietes y Crietas se convertirán en operadores y operadoras de una oficina de telégrafos muy especial, instalada en el CRIET, con una misión urgente: hacer llegar un mensaje al otro lado del claustro antes que nadie.
+
+En la primera parte, viajaremos desde los puntos y rayas del telégrafo hasta el teléfono, la radio y la televisión, y descubriremos cómo cada invento cambió la forma de vivir y de relacionarnos. En la segunda, nos pondremos manos a la obra: enviaremos mensajes en código Morse, montaremos nuestro propio teléfono de vasos y cuerda y pensaremos en cómo nos comunicamos hoy, porque un mensaje que viaja en un segundo también puede hacer daño en un segundo.
+
+Como cierre, cada grupo grabará su propio boletín radiofónico de noticias… ¡con sintonía incluida!
+
+Se trabajarán principalmente las competencias en comunicación lingüística, la competencia digital, la competencia ciudadana y la competencia en conciencia y expresión culturales.</pre><button class="copy" type="button">Copiar</button></article></section><section id="canvas"><h2>Parada 5 · Canvas de Gemini (demo y práctica 4)</h2><article class="card"><div class="code">P-CANVAS / P4-A</div><h3>Demo y práctica A · Ordenar inventos en la línea del tiempo</h3><p class="where">Gemini → Canvas activado → adjunta la programación. Las skills no funcionan con Canvas: el prompt va completo.</p>
+<pre>Con la programación adjunta (sesión «A mano o a máquina»), crea un juego web para la pantalla de clase con alumnado de 10 a 12 años: hay que arrastrar tarjetas de inventos y colocarlas en orden en una línea del tiempo. Usa exactamente estos inventos y fechas: microscopio compuesto (hacia 1590), máquina de vapor de Watt (1769), locomotora de vapor (1804), teléfono (1876), bombilla incandescente (1879), primeras transmisiones de radio (1895), casete (1963), calculadora de bolsillo (hacia 1970), smartphone moderno (2007) y gafas de realidad virtual (2016, el año en que nació el alumnado que nos visita). Al soltar cada tarjeta, di si está bien colocada y muestra una curiosidad de una línea. Añade un botón «Comprobar» y otro «Mezclar». Estilo de taller antiguo: madera, papel crema y un único color rojo. Letras grandes, todo en español y sin sonidos.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">P4-B</div><h3>Práctica B · ¿Qué sesión es?</h3><p class="where">Gemini → Canvas → adjunta la programación.</p>
+<pre>Con la programación adjunta, crea un juego web «¿Qué sesión es?» para proyectar con alumnado de 10 a 12 años. En cada ronda aparecen pistas de una en una, de la más difícil a la más fácil, sacadas de las descripciones de las sesiones, y el grupo elige la sesión correcta entre cuatro opciones. 10 rondas. Marcador para cuatro equipos que se llaman como cuatro periódicos inventados. Sin nombres de alumnado. Aspecto de periódico antiguo, letras grandes y todo en español.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">P4-C</div><h3>Práctica C · El mapa de «La otra historia»</h3><p class="where">Gemini → Canvas. Revisad los datos antes de usarlo: es el que más errores puede tener.</p>
+<pre>Crea un juego web para proyectar con alumnado de 10 a 12 años: hay que arrastrar 12 territorios de África y América a la potencia europea que los colonizó (España, Portugal, Reino Unido, Francia, Bélgica y Países Bajos). Tras cada acierto, muestra en una línea el año de su independencia. Mapa sencillo y claro, letras grandes, todo en español. Al final del juego, añade una lista con todos los datos usados para que el profesorado pueda comprobarlos.</pre><button class="copy" type="button">Copiar</button></article><article class="card"><div class="code">P4-D</div><h3>Práctica D · Cuestionario de «Misión 1808»</h3><p class="where">Gemini → Canvas → adjunta la programación (o pega las fuentes de vuestro cuaderno).</p>
+<pre>Con la programación adjunta, crea un cuestionario web de 10 preguntas sobre la Guerra de la Independencia (1808-1814) para alumnado de 10 a 12 años, con Agustina de Aragón y los grabados de Goya. Tres opciones por pregunta y, tras responder, una explicación breve. Sin detalles violentos: la guerra se explica, no se describe. Aspecto de grabado antiguo en sepia con un único color rojo, letras grandes y todo en español.</pre><button class="copy" type="button">Copiar</button></article></section></main>
+<footer>David Martínez Valeriano · davidmval@gmail.com · La programación del CRIET no se publica en esta página: la tenéis en el centro.</footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ try{navigator.clipboard.writeText(t).then(done,function(){fallback()})}catch(e){fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+})});
+</script></body></html>
