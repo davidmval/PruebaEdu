@@ -3,14 +3,14 @@
 ## Cómo montar el cuaderno de demo
 
 1. Entra en Gemini Notebook (antes NotebookLM) y crea un cuaderno nuevo: «Misión 1808».
-2. Añade estas fuentes:
+2. Añade estas fuentes (los enlaces, como fuente web):
    - La programación del primer trimestre del CRIET (PDF).
-   - Wikipedia: «Guerra de la Independencia española» (pegar el enlace como fuente web).
-   - Wikipedia: «Agustina de Aragón».
-   - Wikipedia: «Sitios de Zaragoza».
-   - Wikipedia: «Los desastres de la guerra».
+   - https://es.wikipedia.org/wiki/Guerra_de_la_Independencia_española
+   - https://es.wikipedia.org/wiki/Agustina_de_Aragón
+   - https://es.wikipedia.org/wiki/Sitios_de_Zaragoza
+   - https://es.wikipedia.org/wiki/Los_desastres_de_la_guerra
 3. En el panel del chat, abre **Configurar chat** → estilo **Personalizado** y pega la configuración docente.
-4. Guarda la configuración de clase en un documento aparte para cambiarla en directo (es un copiar y pegar, no una reconfiguración de herramienta).
+4. Crea un segundo cuaderno con las mismas fuentes (el de la Guía) y configúralo con la configuración de clase. En la sesión solo se cambia de pestaña: no se reconfigura nada en directo.
 5. Prueba antes las preguntas de la demo y lanza la infografía con antelación para tener una de reserva.
 
 ## Configuración 1 · Para el equipo (preparar la sesión)
