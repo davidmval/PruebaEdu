@@ -19,7 +19,21 @@ Lee la programación adjunta y crea en Canva la portada de un periódico de épo
 Crea en Canva la portada de «[nombre del periódico]», uno de los cuatro periódicos de la sesión «¡¡Extra, extra!!» del CRIET de Alcorisa, para alumnado de 10 a 12 años. Aspecto de periódico de [época]: [colores y tipografía]. Titular principal: [acontecimiento y año]. Tres noticias secundarias: [acontecimiento y año], [acontecimiento y año] y [acontecimiento y año]. Ilustraciones en blanco y negro, sin personas reales reconocibles. Abajo, en letra pequeña: «Portada creada con IA». Revisa que las fechas sean correctas y avísame si alguna no lo es.
 ```
 
-## Parada 2 · Canva y Genially (práctica A y B)
+## Parada 2 · Canva y Genially (demo y práctica A y B)
+
+### P-DEMO-CANVA · Demo · Cartel de la DiscoCriet en Canva
+*Dónde:* Canva → Canva AI («Diseñar con IA»).
+
+```
+Crea un cartel vertical para la DiscoCriet del jueves en el CRIET de Alcorisa, la fiesta de fin de convivencia para alumnado de 10 a 12 años. Estilo años 80 con colores neón, título grande «DISCOCRIET» y un hueco para la hora y el lugar. Sin fotos de personas. Todo en español.
+```
+
+### P-DEMO-GENIALLY · Demo · Cuestionario sobre Delacroix en Genially
+*Dónde:* Genially → AI Builder (crear con IA).
+
+```
+Crea un cuestionario interactivo de cinco preguntas para alumnado de 10 a 12 años sobre «La libertad guiando al pueblo», de Eugène Delacroix: qué representa, cuándo se pintó y qué símbolos aparecen. Tres opciones por pregunta y una explicación breve después de cada respuesta. Letra grande y todo en español.
+```
 
 ### P1-A · Práctica A · Plantilla de la Actividad inicial en Canva
 *Dónde:* Canva → Canva AI (o «Diseñar con IA»). Con Canva para Educación, la IA tiene usos limitados al mes.
